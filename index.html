@@ -1166,7 +1166,7 @@
   <body>
     <!-- SIDEBAR -->
     <nav class="sidebar">
-      <div class="logo">SRIJAN 2.0 <span>Upgrade Protocol</span></div>
+      <div class="logo" id="app-logo">SRIJAN 2.0 <span id="app-subtitle">Upgrade Protocol</span></div>
 
       <div class="nav-group-label">Core</div>
       <div class="nav-item active" onclick="switchSection('dashboard')">
@@ -2251,7 +2251,7 @@
     <div class="modal-overlay show" id="auth-modal">
       <div class="modal" style="width: 380px">
         <div class="modal-title" id="auth-title">Welcome to Srijan 2.0</div>
-        <div class="modal-sub" style="margin-bottom: 20px">Login or Sign up to track your progress and study with others</div>
+        <div class="modal-sub" style="margin-bottom: 20px">Login or Sign up to track your progress and study with others. Your name will appear in the app.</div>
         
         <div class="event-modal-full">
           <div class="event-modal-label">NAME</div>
@@ -2348,11 +2348,25 @@
       }
 
       function updateXP(amount) {
-        state.xp += amount;
-        while (state.xp >= 100) {
-          state.xp -= 100;
-          state.level++;
-          showNotif(`🎉 Level Up! You are now Level ${state.level}`);
+        if (amount < 0) {
+          state.xp += amount;
+          if (state.xp < 0) {
+            state.level = Math.max(1, state.level - 1);
+            state.xp = state.xp + 100;
+          }
+        } else {
+          state.xp += amount;
+          while (state.xp >= 100) {
+            state.xp -= 100;
+            state.level++;
+            showNotif(`🎉 Level Up! You are now Level ${state.level}`);
+          }
+        }
+        if (currentUser) {
+          currentUser.xp = state.xp;
+          currentUser.level = state.level;
+          const userIdx = users.findIndex(u => u.id === currentUser.id);
+          if (userIdx !== -1) users[userIdx] = currentUser;
         }
         updateXPBar();
         save();
@@ -2431,7 +2445,7 @@
         clst.innerHTML = done
           .map(
             (t) => `
-    <div class="task-item completed">
+    <div class="task-item completed" onclick="uncompleteTask(${t.id})" title="Click to uncomplete">
       <div class="task-priority ${pClass[t.priority]}"></div>
       <div class="task-check checked"></div>
       <div style="flex:1">
@@ -2453,6 +2467,19 @@
         document.getElementById("proof-modal").classList.add("show");
         document.getElementById("proof-input").value = "";
         document.getElementById("proof-input").focus();
+      }
+
+      function uncompleteTask(id) {
+        const task = state.tasks.find((t) => t.id === id);
+        if (task) {
+          task.done = false;
+          updateXP(-15);
+          showNotif("Task uncompleted. -15 XP removed.");
+        }
+        save();
+        renderTasks();
+        renderDashboard();
+        updateBadges();
       }
 
       function selectProofType(el, type) {
@@ -2559,9 +2586,12 @@
         const today = new Date().toDateString();
         const h = state.habits.find((h) => h.id === id);
         if (!h) return;
+        
         if (h.done.includes(today)) {
           h.done = h.done.filter((d) => d !== today);
           h.streak = Math.max(0, h.streak - 1);
+          updateXP(-10);
+          showNotif(`${h.icon} Habit unchecked. -10 XP removed.`);
         } else {
           h.done.push(today);
           h.streak++;
@@ -2838,6 +2868,10 @@
 
       function showAppForUser() {
         if (!currentUser) return;
+        if (typeof currentUser.xp === 'undefined') currentUser.xp = 0;
+        if (typeof currentUser.level === 'undefined') currentUser.level = 1;
+        state.xp = currentUser.xp || 0;
+        state.level = currentUser.level || 1;
         updateUserDisplay();
         updateXPBar();
         renderStudy();
@@ -2853,6 +2887,14 @@
       function updateUserDisplay() {
         const nameEl = document.getElementById("sidebar-user");
         if (nameEl) nameEl.textContent = currentUser?.name || "Guest";
+        
+        const logoEl = document.getElementById("app-logo");
+        const subtitleEl = document.getElementById("app-subtitle");
+        if (currentUser?.name) {
+          logoEl.innerHTML = currentUser.name + ' <span id="app-subtitle">Upgrade Protocol</span>';
+        } else {
+          logoEl.innerHTML = 'SRIJAN 2.0 <span id="app-subtitle">Upgrade Protocol</span>';
+        }
       }
 
       // STUDY TOGETHER
