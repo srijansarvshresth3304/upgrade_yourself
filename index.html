@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Srijan 2.0 — Upgrade Protocol</title>
+    <title>Srijan 3.0 — Next Evolution</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Electrolize&family=Saira+Stencil:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
         --muted: #8888a0;
         --accent: #7c6dfa;
         --accent2: #a78bfa;
+        --accent3: #c4b5fd;
         --gold: #f5c842;
         --green: #34d399;
         --red: #f87171;
@@ -26,11 +27,46 @@
         --blue: #60a5fa;
         --cyan: #22d3ee;
         --pink: #f472b6;
+        --purple: #a855f7;
+        --indigo: #6366f1;
         --font-head: "Electrolize", sans-serif;
         --font-body: "Electrolize", sans-serif;
         --font-mono: "Electrolize", sans-serif;
-        --r: 12px;
-        --r-sm: 8px;
+        --r: 16px;
+        --r-sm: 10px;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+        --glow-accent: 0 0 20px rgba(124, 109, 250, 0.3);
+        --transition-fast: 0.15s ease;
+        --transition-normal: 0.25s ease;
+        --transition-slow: 0.4s ease;
+      }
+
+      [data-theme="light"] {
+        --bg: #f8fafc;
+        --bg2: #ffffff;
+        --bg3: #f1f5f9;
+        --bg4: #e2e8f0;
+        --border: rgba(0, 0, 0, 0.08);
+        --border2: rgba(0, 0, 0, 0.12);
+        --text: #1e293b;
+        --muted: #64748b;
+        --accent: #6366f1;
+        --accent2: #8b5cf6;
+        --accent3: #a78bfa;
+        --gold: #d97706;
+        --green: #059669;
+        --red: #dc2626;
+        --orange: #ea580c;
+        --blue: #2563eb;
+        --cyan: #0891b2;
+        --pink: #db2777;
+        --purple: #9333ea;
+        --indigo: #4f46e5;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+        --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
       }
 
       * {
@@ -46,32 +82,35 @@
         font-size: 14px;
         min-height: 100vh;
         display: flex;
-        /* overflow: hidden; */
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
 
       /* SIDEBAR */
       .sidebar {
-        width: 220px;
-        min-width: 220px;
-        background: var(--bg2);
+        width: 240px;
+        min-width: 240px;
+        background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
         border-right: 1px solid var(--border);
         display: flex;
         flex-direction: column;
-        padding: 20px 12px;
-        gap: 4px;
+        padding: 24px 16px;
+        gap: 6px;
         overflow-y: auto;
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow-sm);
       }
 
       .logo {
         font-family: var(--font-head);
-        font-size: 20px;
+        font-size: 22px;
         font-weight: 800;
-        padding: 4px 8px 16px;
-        background: linear-gradient(135deg, var(--accent2), var(--gold));
+        padding: 8px 12px 20px;
+        background: linear-gradient(135deg, var(--accent2), var(--purple), var(--gold));
         background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         letter-spacing: -0.5px;
+        text-shadow: var(--glow-accent);
       }
 
       .logo span {
@@ -95,28 +134,47 @@
       .nav-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 9px 10px;
+        gap: 12px;
+        padding: 11px 14px;
         border-radius: var(--r-sm);
         cursor: pointer;
         color: var(--muted);
-        font-size: 13.5px;
-        transition: all 0.15s;
+        font-size: 14px;
+        transition: all 0.2s ease;
         font-weight: 400;
+        position: relative;
+        overflow: hidden;
+      }
+      .nav-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, var(--accent), var(--purple));
+        transform: scaleY(0);
+        transition: transform 0.2s ease;
       }
       .nav-item:hover {
-        background: var(--bg3);
+        background: linear-gradient(90deg, rgba(124, 109, 250, 0.1), transparent);
         color: var(--text);
+        transform: translateX(4px);
       }
       .nav-item.active {
-        background: rgba(124, 109, 250, 0.15);
+        background: linear-gradient(90deg, rgba(124, 109, 250, 0.2), rgba(167, 139, 250, 0.1));
         color: var(--accent2);
-        border: 1px solid rgba(124, 109, 250, 0.2);
+        border: 1px solid rgba(124, 109, 250, 0.3);
+        box-shadow: inset 0 0 20px rgba(124, 109, 250, 0.1);
+      }
+      .nav-item.active::before {
+        transform: scaleY(1);
       }
       .nav-icon {
-        font-size: 16px;
-        width: 20px;
+        font-size: 18px;
+        width: 22px;
         text-align: center;
+        filter: drop-shadow(0 0 8px rgba(124, 109, 250, 0.3));
       }
 
       .xp-section {
@@ -838,14 +896,23 @@
 
       /* SCROLLBAR */
       ::-webkit-scrollbar {
-        width: 4px;
+        width: 6px;
+        height: 6px;
       }
       ::-webkit-scrollbar-track {
-        background: transparent;
+        background: var(--bg3);
       }
       ::-webkit-scrollbar-thumb {
-        background: var(--bg4);
+        background: var(--border2);
         border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      /* SMOOTH SCROLLING */
+      html {
+        scroll-behavior: smooth;
       }
 
       /* FOCUS MODE INDICATOR */
@@ -1667,40 +1734,84 @@
         top: 12px;
         left: 12px;
         z-index: 1001;
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         background: var(--bg2);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 10px;
         cursor: pointer;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-fast);
+      }
+      .hamburger:hover {
+        background: var(--bg3);
+        transform: scale(1.05);
       }
       .hamburger span {
         display: block;
-        width: 18px;
-        height: 2px;
+        width: 20px;
+        height: 2.5px;
         background: var(--text);
         border-radius: 2px;
-        transition: all 0.2s;
+        transition: all var(--transition-normal);
       }
       .hamburger.open span:nth-child(1) {
-        transform: rotate(45deg) translate(4px, 4px);
+        transform: rotate(45deg) translate(5px, 5px);
       }
       .hamburger.open span:nth-child(2) {
         opacity: 0;
       }
       .hamburger.open span:nth-child(3) {
-        transform: rotate(-45deg) translate(4px, -4px);
+        transform: rotate(-45deg) translate(5px, -5px);
       }
+      
+      /* THEME TOGGLE */
+      .theme-toggle {
+        display: none;
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 1001;
+        width: 40px;
+        height: 40px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-fast);
+      }
+      .theme-toggle:hover {
+        background: var(--bg3);
+        transform: scale(1.05) rotate(15deg);
+      }
+      .theme-icon-light {
+        display: none;
+      }
+      .theme-icon-dark {
+        display: inline;
+      }
+      [data-theme="light"] .theme-icon-light {
+        display: inline;
+      }
+      [data-theme="light"] .theme-icon-dark {
+        display: none;
+      }
+      
       .sidebar-overlay {
         display: none;
         position: fixed;
         inset: 0;
         background: rgba(0,0,0,0.6);
         z-index: 998;
+        backdrop-filter: blur(4px);
       }
 
       /* RESPONSIVE - TABLET */
@@ -1970,9 +2081,65 @@
           padding: 10px;
         }
       }
+
+      /* LARGE DESKTOP */
+      @media (min-width: 1440px) {
+        .content {
+          max-width: 1600px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .grid-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .grid-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* PRINT STYLES */
+      @media print {
+        .sidebar, .hamburger, .topbar, .btn-add, .pomo-btn, .ambient-btn {
+          display: none !important;
+        }
+        body {
+          background: white;
+          color: black;
+        }
+        .card, .stat-card {
+          break-inside: avoid;
+          border: 1px solid #ccc;
+        }
+      }
+
+      /* REDUCED MOTION */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* HIGH CONTRAST MODE */
+      @media (prefers-contrast: high) {
+        :root {
+          --border: rgba(255, 255, 255, 0.3);
+          --border2: rgba(255, 255, 255, 0.5);
+        }
+      }
     </style>
   </head>
   <body>
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span class="theme-icon-light">☀️</span>
+      <span class="theme-icon-dark">🌙</span>
+    </button>
+    
     <!-- HAMBURGER MENU -->
     <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
       <span></span>
@@ -1984,7 +2151,7 @@
     
     <!-- SIDEBAR -->
     <nav class="sidebar" id="sidebar">
-      <div class="logo" id="app-logo">SRIJAN 2.0 <span id="app-subtitle">Upgrade Protocol</span></div>
+      <div class="logo" id="app-logo">SRIJAN 3.0 <span id="app-subtitle">Next Evolution</span></div>
 
       <div class="nav-group-label">Core</div>
       <div class="nav-item active" onclick="switchSection('dashboard')">
@@ -3158,7 +3325,7 @@
     <!-- AUTH MODAL -->
     <div class="modal-overlay show" id="auth-modal">
       <div class="modal" style="width: 380px">
-        <div class="modal-title" id="auth-title">Welcome to Srijan 2.0</div>
+        <div class="modal-title" id="auth-title">Welcome to Srijan 3.0</div>
         <div class="modal-sub" style="margin-bottom: 20px">Login or Sign up to track your progress and study with others. Your name will appear in the app.</div>
         
         <div class="event-modal-full">
@@ -3262,6 +3429,29 @@
         sidebar.classList.remove("open");
         hamburger.classList.remove("open");
         overlay.classList.remove("show");
+      }
+
+      function toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('srijan3_theme', newTheme);
+        
+        // Animate transition
+        document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+        setTimeout(() => {
+          document.body.style.transition = '';
+        }, 300);
+      }
+
+      function initTheme() {
+        const savedTheme = localStorage.getItem('srijan3_theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
       }
 
       function updateDate() {
@@ -3679,23 +3869,23 @@
 
       function load() {
         try {
-          const s = localStorage.getItem("srijan2");
+          const s = localStorage.getItem("srijan3");
           if (s) state = { ...state, ...JSON.parse(s) };
         } catch (e) {}
         try {
-          const e = localStorage.getItem("srijan2_events");
+          const e = localStorage.getItem("srijan3_events");
           if (e) events = JSON.parse(e);
         } catch (e) {}
         try {
-          const u = localStorage.getItem("srijan2_users");
+          const u = localStorage.getItem("srijan3_users");
           if (u) users = JSON.parse(u);
         } catch (e) {}
         try {
-          const ss = localStorage.getItem("srijan2_sessions");
+          const ss = localStorage.getItem("srijan3_sessions");
           if (ss) studySessions = JSON.parse(ss);
         } catch (e) {}
         try {
-          const c = localStorage.getItem("srijan2_currentuser");
+          const c = localStorage.getItem("srijan3_currentuser");
           if (c) {
             currentUser = JSON.parse(c);
             if (currentUser) {
@@ -3707,20 +3897,20 @@
       }
       function save() {
         try {
-          localStorage.setItem("srijan2", JSON.stringify(state));
+          localStorage.setItem("srijan3", JSON.stringify(state));
         } catch (e) {}
         try {
-          localStorage.setItem("srijan2_events", JSON.stringify(events));
+          localStorage.setItem("srijan3_events", JSON.stringify(events));
         } catch (e) {}
         try {
-          localStorage.setItem("srijan2_users", JSON.stringify(users));
+          localStorage.setItem("srijan3_users", JSON.stringify(users));
         } catch (e) {}
         try {
-          localStorage.setItem("srijan2_sessions", JSON.stringify(studySessions));
+          localStorage.setItem("srijan3_sessions", JSON.stringify(studySessions));
         } catch (e) {}
         try {
-          if (currentUser) localStorage.setItem("srijan2_currentuser", JSON.stringify(currentUser));
-          else localStorage.removeItem("srijan2_currentuser");
+          if (currentUser) localStorage.setItem("srijan3_currentuser", JSON.stringify(currentUser));
+          else localStorage.removeItem("srijan3_currentuser");
         } catch (e) {}
       }
 
@@ -3819,9 +4009,9 @@
         const logoEl = document.getElementById("app-logo");
         const subtitleEl = document.getElementById("app-subtitle");
         if (currentUser?.name) {
-          logoEl.innerHTML = currentUser.name + ' <span id="app-subtitle">Upgrade Protocol</span>';
+          logoEl.innerHTML = currentUser.name + ' <span id="app-subtitle">Next Evolution</span>';
         } else {
-          logoEl.innerHTML = 'SRIJAN 2.0 <span id="app-subtitle">Upgrade Protocol</span>';
+          logoEl.innerHTML = 'SRIJAN 3.0 <span id="app-subtitle">Next Evolution</span>';
         }
       }
 
@@ -4926,6 +5116,7 @@
       }
 
       // INIT
+      initTheme();
       load();
       updateDate();
       updateUserDisplay();
