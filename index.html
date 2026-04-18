@@ -73,6 +73,24 @@
         box-sizing: border-box;
         margin: 0;
         padding: 0;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      
+      input, textarea, select {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+      }
+
+      button, .nav-item, .task-item, .habit-item, .proof-option, .mood-btn, .ambient-btn {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(124, 109, 250, 0.2);
       }
 
       body {
@@ -144,6 +162,8 @@
         font-weight: 400;
         position: relative;
         overflow: hidden;
+        -webkit-user-select: none;
+        user-select: none;
       }
       .nav-item::before {
         content: '';
@@ -160,6 +180,10 @@
         background: linear-gradient(90deg, rgba(124, 109, 250, 0.1), transparent);
         color: var(--text);
         transform: translateX(4px);
+      }
+      .nav-item:active {
+        transform: translateX(2px) scale(0.98);
+        background: linear-gradient(90deg, rgba(124, 109, 250, 0.15), transparent);
       }
       .nav-item.active {
         background: linear-gradient(90deg, rgba(124, 109, 250, 0.2), rgba(167, 139, 250, 0.1));
@@ -397,6 +421,9 @@
         font-size: 14px;
         font-weight: 700;
         transition: all 0.2s;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
       }
       .btn-primary {
         background: var(--accent);
@@ -406,14 +433,22 @@
         background: var(--accent2);
         transform: translateY(-1px);
       }
+      .btn-primary:active {
+        transform: translateY(0) scale(0.97);
+      }
       .btn-ghost {
         background: var(--bg3);
         color: var(--muted);
         border: 1px solid var(--border2);
         margin-left: 6px;
+        -webkit-user-select: none;
+        user-select: none;
       }
       .btn-ghost:hover {
         color: var(--text);
+      }
+      .btn-ghost:active {
+        transform: scale(0.97);
       }
 
       /* TASKS */
@@ -428,9 +463,15 @@
         cursor: pointer;
         transition: all 0.15s;
         position: relative;
+        -webkit-user-select: none;
+        user-select: none;
       }
       .task-item:hover {
         border-color: var(--border2);
+        transform: translateX(2px);
+      }
+      .task-item:active {
+        transform: scale(0.985);
       }
       .task-item.completed {
         opacity: 0.5;
@@ -555,12 +596,18 @@
         transition: all 0.15s;
         font-size: 12px;
         color: var(--muted);
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
       }
       .proof-option:hover,
       .proof-option.selected {
         border-color: var(--accent);
         color: var(--accent2);
         background: rgba(124, 109, 250, 0.08);
+      }
+      .proof-option:active {
+        transform: scale(0.96);
       }
       .proof-option .proof-icon {
         font-size: 22px;
@@ -621,6 +668,17 @@
         border: 1px solid var(--border);
         border-radius: var(--r-sm);
         margin-bottom: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .habit-item:hover {
+        border-color: var(--border2);
+        transform: translateX(2px);
+      }
+      .habit-item:active {
+        transform: scale(0.985);
       }
       .habit-icon {
         font-size: 20px;
@@ -856,9 +914,16 @@
         align-items: center;
         justify-content: center;
         transition: all 0.15s;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
       }
       .btn-add:hover {
         background: var(--accent2);
+        transform: scale(1.05);
+      }
+      .btn-add:active {
+        transform: scale(0.95);
       }
 
       /* PROGRESS BAR */
@@ -984,11 +1049,17 @@
         cursor: pointer;
         font-family: var(--font-mono);
         transition: all 0.15s;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
       }
       .ambient-btn.on {
         background: rgba(52, 211, 153, 0.1);
         color: var(--green);
         border-color: rgba(52, 211, 153, 0.3);
+      }
+      .ambient-btn:active {
+        transform: scale(0.95);
       }
 
       .section-header {
@@ -1195,6 +1266,9 @@
         border-radius: 8px;
         border: 1px solid transparent;
         transition: all 0.15s;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
       }
       .study-card {
         background: var(--bg3);
@@ -1227,6 +1301,9 @@
         background: var(--bg3);
         border-color: var(--border2);
         transform: scale(1.1);
+      }
+      .mood-btn:active {
+        transform: scale(1.0);
       }
 
       /* YPT STUDY TOGETHER STYLES */
